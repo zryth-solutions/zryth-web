@@ -26,8 +26,10 @@ h1{font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacin
 .eyebrow{color:var(--brand);font-size:17px;margin:0 0 12px}
 h2{font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px}
 .line{color:var(--muted);font-size:clamp(17px,1.5vw,20px);margin:0 0 28px}
-.price{font-size:clamp(44px,6vw,64px);letter-spacing:-.035em;color:var(--ink);line-height:1}
-.price small{font-size:.42em;letter-spacing:0;color:var(--muted);margin-left:6px}
+.price{font-size:clamp(28px,3vw,34px);letter-spacing:-.03em;color:var(--ink);line-height:1}
+.price small{font-size:.5em;letter-spacing:0;color:var(--muted);margin-left:6px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{background:var(--brand-50);color:var(--brand-700);border:1px solid #d8e4f8;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:500}
 .calc{color:var(--muted);font-size:15px;margin-top:8px}
 .card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -30px rgba(22,59,132,.25),0 2px 6px rgba(11,16,32,.04);overflow:hidden}
 .bar{display:flex;align-items:center;gap:8px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--alt);font-size:15px;color:var(--muted);white-space:nowrap;overflow:hidden}
@@ -84,7 +86,7 @@ document.getElementById("list").innerHTML = videos.map((v, i) => `<article class
     <h2>${esc(v.title)}</h2>
     <p class="line">${esc(v.line)}</p>
     <div class="price">₹${v.rate}<small>per minute</small></div>
-    <div class="calc">Content, PPT, script and video included</div>
+    <div class="tags">${["Content","PPT","Script","Video"].map(t => `<span>${t}</span>`).join("")}</div>
   </div>
   <div class="card">
     <div class="bar"><i></i><i></i><i></i><span><b>${esc(v.tag)}</b> · ${esc(v.series)}</span></div>
