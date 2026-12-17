@@ -45,15 +45,14 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#
 </head>
 <body>
 <div class="wrap">
-  <nav><img src="/zryth-logo.png" alt="Zryth"><div class="rate"><b>₹140</b> per minute</div></nav>
+  <nav><img src="/zryth-logo.png" alt="Zryth"><div class="rate" id="rate">Rates per minute</div></nav>
   <header class="hero"><p>Video library</p><h1>Video, PPT and scripting pricing</h1>
-  <p class="lead">One rate covers everything: we prepare the content, the PPT, the script and the finished video. Once sold, the content is your copyright.</p></header>
+  <p class="lead">Every rate covers everything: we prepare the content, the PPT, the script and the finished video. Once sold, the content is your copyright.</p></header>
   <main id="list"></main>
   <div class="end"></div>
 </div>
 <script>
 {
-const RATE = 140;
 const videos = [
   {
     tag: "Accounting",
@@ -61,25 +60,39 @@ const videos = [
     line: "For Classes 11–12 (Commerce) and college courses.",
     series: "Accounting for Managers · Unit 1, Session 1",
     seconds: 926.592,
+    rate: 140,
+    note: "Demo: first 45 seconds. The original video is 15 min long.",
     preview: "/video-library-pricing-xwzppp/media/accounting-u1s1-preview.mp4",
     poster: "/video-library-pricing-xwzppp/media/accounting-u1s1.jpg"
+  },
+  {
+    tag: "Bee-keeping",
+    title: "Data-led news explainer with real footage and animated charts",
+    line: "For Classes 6–12 (Science and Geography) and general audiences.",
+    series: "The Bee Ledger · news explainer",
+    seconds: 59.52,
+    rate: 138,
+    note: "Demo: the full video, 1 min long.",
+    preview: "/video-library-pricing-xwzppp/media/bee-keeping-demo.mp4",
+    poster: "/video-library-pricing-xwzppp/media/bee-keeping.jpg"
   }
 ];
-const dur = s => { s = Math.round(s); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("list").innerHTML = videos.map((v, i) => `<article class="item">
   <div>
     <p class="eyebrow">${String(i+1).padStart(2,"0")} · ${esc(v.tag)}</p>
     <h2>${esc(v.title)}</h2>
     <p class="line">${esc(v.line)}</p>
-    <div class="price">₹${RATE}<small>per minute</small></div>
+    <div class="price">₹${v.rate}<small>per minute</small></div>
     <div class="calc">Content, PPT, script and video included</div>
   </div>
   <div class="card">
     <div class="bar"><i></i><i></i><i></i><span><b>${esc(v.tag)}</b> · ${esc(v.series)}</span></div>
-    <div class="screen"><span class="demo">Demo</span><video controls preload="metadata" playsinline poster="${esc(v.poster)}" src="${esc(v.preview)}"></video><p class="note">Demo: first 45 seconds. The original video is ${Math.round(v.seconds/60)} min long.</p></div>
+    <div class="screen"><span class="demo">Demo</span><video controls preload="metadata" playsinline poster="${esc(v.poster)}" src="${esc(v.preview)}"></video><p class="note">${esc(v.note)}</p></div>
   </div>
 </article>`).join("");
+const low = Math.min(...videos.map(v => v.rate));
+document.getElementById("rate").innerHTML = `From <b>₹${low}</b> per minute`;
 }
 </script>
 </body>
