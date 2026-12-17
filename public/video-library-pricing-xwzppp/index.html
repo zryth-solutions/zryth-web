@@ -42,6 +42,8 @@ h2{font-weight:400;font-size:clamp(21px,2.2vw,26px);line-height:1.2;letter-spaci
 .note{color:var(--muted);font-size:13px;margin:8px 2px 0}
 video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#0b1020}
 .end{height:40px}
+.tall video{aspect-ratio:9/16;width:auto;height:min(440px,70vh);margin:0 auto}
+.tall .demo{left:calc(50% - min(440px,70vh) * 9 / 32 + 10px)}
 @media(max-width:860px){.item{grid-template-columns:minmax(0,1fr)}.item .card{order:-1}}
 </style>
 </head>
@@ -123,7 +125,19 @@ const videos = [
     rate: 150,
     note: "Demo: the full video, 2 min 13 sec long.",
     preview: "/video-library-pricing-xwzppp/media/paper-popup-demo.mp4",
-    poster: "/video-library-pricing-xwzppp/media/paper-popup.jpg"
+    poster: "/video-library-pricing-xwzppp/media/paper-popup.jpg"  },
+  {
+    tag: "Reel explainer",
+    subject: "Economics",
+    title: "Vertical 30-second reel with real footage and kinetic captions",
+    line: "For Classes 11–12 (Economics) and social media.",
+    series: "Microeconomics · Economics, simply",
+    seconds: 28.47,
+    rate: 135,
+    vertical: true,
+    note: "Demo: the full reel, 30 sec long.",
+    preview: "/video-library-pricing-xwzppp/media/reel-economics-demo.mp4",
+    poster: "/video-library-pricing-xwzppp/media/reel-economics.jpg"
   }
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -137,7 +151,7 @@ document.getElementById("list").innerHTML = videos.map((v, i) => `<article class
   </div>
   <div class="card">
     <div class="bar"><i></i><i></i><i></i><span><b>${esc(v.subject)}</b> · ${esc(v.series)}</span></div>
-    <div class="screen"><span class="demo">Demo</span><video controls preload="metadata" playsinline poster="${esc(v.poster)}" src="${esc(v.preview)}"></video><p class="note">${esc(v.note)}</p></div>
+    <div class="screen${v.vertical ? " tall" : ""}"><span class="demo">Demo</span><video controls preload="metadata" playsinline poster="${esc(v.poster)}" src="${esc(v.preview)}"></video><p class="note">${esc(v.note)}</p></div>
   </div>
 </article>`).join("");
 }
