@@ -47,7 +47,7 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#
 </head>
 <body>
 <div class="wrap">
-  <nav><img src="/zryth-logo.png" alt="Zryth"><div class="rate" id="rate">Rates per minute</div></nav>
+  <nav><img src="/zryth-logo.png" alt="Zryth"></nav>
   <header class="hero"><p>Video library</p><h1>Video, PPT and scripting pricing</h1>
   <p class="lead">Every rate covers everything: we prepare the content, the PPT, the script and the finished video. Once sold, the content is your copyright.</p></header>
   <main id="list"></main>
@@ -129,8 +129,6 @@ document.getElementById("list").innerHTML = videos.map((v, i) => `<article class
     <div class="screen"><span class="demo">Demo</span><video controls preload="metadata" playsinline poster="${esc(v.poster)}" src="${esc(v.preview)}"></video><p class="note">${esc(v.note)}</p></div>
   </div>
 </article>`).join("");
-const low = Math.min(...videos.map(v => v.rate));
-document.getElementById("rate").innerHTML = `From <b>₹${low}</b> per minute`;
 }
 </script>
 </body>
