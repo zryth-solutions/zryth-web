@@ -57,7 +57,8 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#
 {
 const videos = [
   {
-    tag: "Accounting",
+    tag: "Lecture",
+    subject: "Accounting",
     title: "Presenter-led lecture with animated slides",
     line: "For Classes 11–12 (Commerce) and college courses.",
     series: "Accounting for Managers · Unit 1, Session 1",
@@ -68,7 +69,8 @@ const videos = [
     poster: "/video-library-pricing-xwzppp/media/accounting-u1s1.jpg"
   },
   {
-    tag: "Bee-keeping",
+    tag: "News explainer",
+    subject: "Bee-keeping",
     title: "Data-led news explainer with real footage and animated charts",
     line: "For Classes 6–12 (Science and Geography) and general audiences.",
     series: "The Bee Ledger · news explainer",
@@ -77,6 +79,18 @@ const videos = [
     note: "Demo: the full video, 1 min long.",
     preview: "/video-library-pricing-xwzppp/media/bee-keeping-demo.mp4",
     poster: "/video-library-pricing-xwzppp/media/bee-keeping.jpg"
+  },
+  {
+    tag: "Comic animation",
+    subject: "History",
+    title: "Paper-cutout cartoon with characters, maps and speech bubbles",
+    line: "For Classes 8–12 (History) and general audiences.",
+    series: "One Piece of Paper · Alsace-Lorraine, 1871–1945",
+    seconds: 51.008,
+    rate: 135,
+    note: "Demo: the full video, under 1 min long.",
+    preview: "/video-library-pricing-xwzppp/media/comic-history-demo.mp4",
+    poster: "/video-library-pricing-xwzppp/media/comic-history.jpg"
   }
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -89,7 +103,7 @@ document.getElementById("list").innerHTML = videos.map((v, i) => `<article class
     <div class="tags">${["Content","PPT","Script","Video"].map(t => `<span>${t}</span>`).join("")}</div>
   </div>
   <div class="card">
-    <div class="bar"><i></i><i></i><i></i><span><b>${esc(v.tag)}</b> · ${esc(v.series)}</span></div>
+    <div class="bar"><i></i><i></i><i></i><span><b>${esc(v.subject)}</b> · ${esc(v.series)}</span></div>
     <div class="screen"><span class="demo">Demo</span><video controls preload="metadata" playsinline poster="${esc(v.poster)}" src="${esc(v.preview)}"></video><p class="note">${esc(v.note)}</p></div>
   </div>
 </article>`).join("");
