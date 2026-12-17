@@ -101,7 +101,18 @@ const videos = [
     rate: 140,
     note: "Demo: the full video, 1 min long.",
     preview: "/video-library-pricing-xwzppp/media/kids-3d-demo.mp4",
-    poster: "/video-library-pricing-xwzppp/media/kids-3d.jpg"
+    poster: "/video-library-pricing-xwzppp/media/kids-3d.jpg"  },
+  {
+    tag: "Rhyme animation",
+    subject: "Rhyme",
+    title: "2D animated song with sing-along lyrics and actions",
+    line: "For Pre-primary to Class 2.",
+    series: "Hello, Friends! · school song",
+    seconds: 90,
+    rate: 1800,
+    note: "Demo: the full video, 1.5 min long.",
+    preview: "/video-library-pricing-xwzppp/media/kids-rhyme-demo.mp4",
+    poster: "/video-library-pricing-xwzppp/media/kids-rhyme.jpg"
   }
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -110,7 +121,7 @@ document.getElementById("list").innerHTML = videos.map((v, i) => `<article class
     <p class="eyebrow">${String(i+1).padStart(2,"0")} · ${esc(v.tag)}</p>
     <h2>${esc(v.title)}</h2>
     <p class="line">${esc(v.line)}</p>
-    <div class="price">₹${v.rate}<small>per minute</small></div>
+    <div class="price">₹${v.rate.toLocaleString("en-IN")}<small>per minute</small></div>
     <div class="tags">${["Content","PPT","Script","Video"].map(t => `<span>${t}</span>`).join("")}</div>
   </div>
   <div class="card">
