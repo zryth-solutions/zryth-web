@@ -6,6 +6,12 @@ import type { NextConfig } from "next";
 const MOVED_WRITE_UPS = ["mill-software-bill-verification", "mock-test-question-extraction"];
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      // Unlisted video price list, shared by hand (static page in /public, noindex).
+      { source: "/video-library-pricing-xwzppp", destination: "/video-library-pricing-xwzppp/index.html" },
+    ];
+  },
   async redirects() {
     return [
       // "Research Work" is now "Case Studies".
