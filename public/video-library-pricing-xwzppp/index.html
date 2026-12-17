@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video library pricing</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#111,#f1eee9);--mute:light-dark(#5c5853,#a8a29b);--rule:light-dark(#111,#4a4540);--thin:light-dark(#cfcac3,#35312d);--acc:#c8371e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{padding:40px 0 28px;border-bottom:3px solid var(--rule)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 18px;font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px}
+.fact b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.fact b.acc{color:var(--acc)}
+.fact span{color:var(--mute);font-size:14px}
+.item{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:24px 32px;padding:28px 0;border-bottom:1px solid var(--thin)}
+video{width:100%;aspect-ratio:16/9;background:#000;display:block}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+.num{font-size:13px;color:var(--mute)}
+h2{font-size:24px;line-height:1.15;margin:2px 0 4px}
+.sub{color:var(--mute);margin:0 0 12px}
+.desc{margin:0 0 12px;max-width:62ch}
+ul{margin:0;padding-left:18px;columns:2;column-gap:24px;font-size:15px}
+li{break-inside:avoid;margin-bottom:2px}
+.price{text-align:right;white-space:nowrap}
+.price b{display:block;font-size:34px;line-height:1.05;color:var(--acc)}
+.price span{display:block;font-size:14px;color:var(--mute)}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding:18px 0 48px;border-top:3px solid var(--rule);margin-top:-1px}
+.total b{font-size:clamp(28px,4vw,40px);color:var(--acc)}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.item{grid-template-columns:minmax(0,1fr) auto}.item .media{grid-column:1/-1}}
+@media(max-width:600px){.item{grid-template-columns:minmax(0,1fr)}.price{text-align:left}ul{columns:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Video library pricing</h1>
+<div class="facts">
+<div class="fact"><b class="acc">₹140</b><span>per minute of finished video</span></div>
+<div class="fact"><b id="cnt">–</b><span>videos</span></div>
+<div class="fact"><b id="mins">–</b><span>total running time</span></div>
+<div class="fact"><b id="sum">–</b><span>library total</span></div>
+</div>
+</div></header>
+
+<main class="wrap" id="list"></main>
+<div class="wrap"><div class="total"><span>Library total <span class="note">· price = running time × ₹140 per minute, pro-rata to the second, rounded to the nearest rupee</span></span><b id="sum2">–</b></div></div>
+
+<script>
+{
+const RATE = 140;
+const videos = [
+  {
+    title: "Evolution of Accounting and Accounting Information",
+    series: "Accounting for Managers · Unit 1, Session 1",
+    seconds: 926.592,
+    format: "1080p 60 fps · presenter on camera with animated slides",
+    preview: "/video-library-pricing-xwzppp/media/accounting-u1s1-preview.mp4",
+    poster: "/video-library-pricing-xwzppp/media/accounting-u1s1.jpg",
+    previewNote: "First 45 seconds",
+    desc: "Opening lecture of the course. The presenter introduces what accounting is and why every business depends on it, with animated slides building each idea step by step.",
+    topics: [
+      "Accounting as a flow: identify, record, classify, summarise, communicate",
+      "Internal users (managers) and external users",
+      "Financial performance vs financial position",
+      "Qualitative characteristics of accounting information",
+      "Frameworks: GAAP, Ind AS and IFRS",
+      "The accounting equation: Assets = Liabilities + Equity",
+      "Need for accounting, with real company examples",
+      "Importance for business, markets, law and academics",
+      "Recap of the session"
+    ]
+  }
+];
+
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const dur = s => { s = Math.round(s); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60;
+  return (h ? h + ":" + String(m).padStart(2,"0") : m) + ":" + String(x).padStart(2,"0"); };
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.getElementById("list").innerHTML = videos.map((v, i) => {
+  const price = v.seconds / 60 * RATE;
+  return `<article class="item">
+    <div class="media">
+      <video controls preload="metadata" playsinline poster="${esc(v.poster)}" src="${esc(v.preview)}"></video>
+      <div class="cap">Preview: ${esc(v.previewNote)} of ${dur(v.seconds)}</div>
+    </div>
+    <div>
+      <div class="num">Video ${i + 1} · ${esc(v.series)}</div>
+      <h2>${esc(v.title)}</h2>
+      <p class="sub">${esc(v.format)}</p>
+      <p class="desc">${esc(v.desc)}</p>
+      <ul>${v.topics.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    </div>
+    <div class="price"><b>${inr(price)}</b><span>${dur(v.seconds)} min</span><span>${(v.seconds/60).toFixed(2)} min × ₹${RATE}</span></div>
+  </article>`;
+}).join("");
+
+const totalSec = videos.reduce((a, v) => a + v.seconds, 0);
+const total = videos.reduce((a, v) => a + Math.round(v.seconds / 60 * RATE), 0);
+document.getElementById("cnt").textContent = videos.length;
+document.getElementById("mins").textContent = dur(totalSec);
+document.getElementById("sum").textContent = inr(total);
+document.getElementById("sum2").textContent = inr(total);
+}
+</script>
+</body>
+</html>
