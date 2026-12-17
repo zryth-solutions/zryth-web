@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Video, PPT and scripting pricing · Zryth</title>
+<title>Publisher offerings · Zryth</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,7 +11,7 @@
 <style>
 :root{--brand:#215ac8;--brand-700:#163b84;--brand-50:#eef3fc;--ink:#0b1020;--soft:#3d4657;--muted:#5c6579;--line:#e6e9f0;--alt:#f7f8fb}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color:var(--ink);font:16px/1.6 "Work Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;
+body{margin:0;color:var(--ink);font:16px/1.6 "Work Sans",ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;min-height:100vh;
   background:radial-gradient(900px 520px at 8% 0%,#e3ebfa 0%,rgba(227,235,250,0) 70%),radial-gradient(800px 600px at 100% 60%,#eef3fc 0%,rgba(238,243,252,0) 70%),#fff}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
@@ -42,6 +42,14 @@ h2{font-weight:400;font-size:clamp(21px,2.2vw,26px);line-height:1.2;letter-spaci
 .note{color:var(--muted);font-size:13px;margin:8px 2px 0}
 video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#0b1020}
 .end{height:40px}
+.tabs{display:flex;gap:4px;margin-top:20px;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:15px;font-weight:500;color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:10px 14px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
+.tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.panel .lead{color:var(--muted);font-size:16px;max-width:64ch;margin:16px 0 0}
+.soon{padding:clamp(32px,5vw,56px) 0;color:var(--muted)}
+.soon h2{color:var(--ink)}
 .tall video{aspect-ratio:9/16;width:auto;height:min(440px,70vh);margin:0 auto}
 .tall .demo{left:calc(50% - min(440px,70vh) * 9 / 32 + 10px)}
 @media(max-width:860px){.item{grid-template-columns:minmax(0,1fr)}.item .card{order:-1}}
@@ -50,12 +58,45 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#
 <body>
 <div class="wrap">
   <nav><img src="/zryth-logo.png" alt="Zryth"></nav>
-  <header class="hero"><p>Video library</p><h1>Video, PPT and scripting pricing</h1>
-  <p class="lead">Every rate covers everything: we prepare the content, the PPT, the script and the finished video. Once sold, the content is your copyright.</p></header>
-  <main id="list"></main>
+  <header class="hero"><p>Zryth for publishers</p><h1>Publisher offerings</h1></header>
+  <div class="tabs" role="tablist" aria-label="Offerings">
+    <button role="tab" id="tab-videos" aria-controls="videos" aria-selected="true">Videos</button>
+    <button role="tab" id="tab-ai-qc" aria-controls="ai-qc" aria-selected="false" tabindex="-1">AI QC</button>
+  </div>
+  <section class="panel" id="videos" role="tabpanel" aria-labelledby="tab-videos">
+    <p class="lead">Every rate covers everything: we prepare the content, the PPT, the script and the finished video. Once sold, the content is your copyright.</p>
+    <main id="list"></main>
+  </section>
+  <section class="panel" id="ai-qc" role="tabpanel" aria-labelledby="tab-ai-qc" hidden>
+    <div class="soon"><h2>AI QC</h2><p>Details coming soon.</p></div>
+  </section>
   <div class="end"></div>
 </div>
 <script>
+{
+// Tabs: Videos and AI QC. The URL hash (#ai-qc) opens a tab directly.
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const pick = (t, focus) => {
+  tabs.forEach(b => {
+    const on = b === t;
+    b.setAttribute("aria-selected", on);
+    b.tabIndex = on ? 0 : -1;
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+    if (!on) document.querySelectorAll("#" + b.getAttribute("aria-controls") + " video").forEach(v => v.pause());
+  });
+  if (focus) t.focus();
+  history.replaceState(null, "", "#" + t.getAttribute("aria-controls"));
+};
+tabs.forEach((b, i) => {
+  b.addEventListener("click", () => pick(b));
+  b.addEventListener("keydown", e => {
+    const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (d) pick(tabs[(i + d + tabs.length) % tabs.length], true);
+  });
+});
+const start = tabs.find(b => "#" + b.getAttribute("aria-controls") === location.hash);
+if (start) pick(start);
+}
 {
 const videos = [
   {
