@@ -112,6 +112,7 @@ const videos = [
     series: "Hello, Friends! · school song",
     seconds: 90,
     rate: 1800,
+    last: true,
     note: "Demo: the full video, 1.5 min long.",
     preview: "/video-library-pricing-xwzppp/media/kids-rhyme-demo.mp4",
     poster: "/video-library-pricing-xwzppp/media/kids-rhyme.jpg"  },
@@ -141,7 +142,9 @@ const videos = [
   }
 ];
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("list").innerHTML = videos.map((v, i) => `<article class="item">
+// Videos marked last: true always show after all the others.
+const ordered = [...videos.filter(v => !v.last), ...videos.filter(v => v.last)];
+document.getElementById("list").innerHTML = ordered.map((v, i) => `<article class="item">
   <div>
     <p class="eyebrow">${String(i+1).padStart(2,"0")} · ${esc(v.tag)}</p>
     <h2>${esc(v.title)}</h2>
