@@ -48,8 +48,13 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#
 .tabs button[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand)}
 .tabs button:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
 .panel .lead{color:var(--muted);font-size:16px;max-width:64ch;margin:16px 0 0}
-.soon{padding:clamp(32px,5vw,56px) 0;color:var(--muted)}
-.soon h2{color:var(--ink)}
+.qc{border-bottom:0}
+.checks{list-style:none;margin:0;padding:8px 20px 16px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks li::before{content:"";width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--brand-50) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23215ac8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.checks b{display:block;font-weight:500;color:var(--ink);font-size:15px}
+.checks span{color:var(--muted);font-size:14px}
 .tall video{aspect-ratio:9/16;width:auto;height:min(440px,70vh);margin:0 auto}
 .tall .demo{left:calc(50% - min(440px,70vh) * 9 / 32 + 10px)}
 @media(max-width:860px){.item{grid-template-columns:minmax(0,1fr)}.item .card{order:-1}}
@@ -68,7 +73,25 @@ video{display:block;width:100%;aspect-ratio:16/9;border-radius:10px;background:#
     <main id="list"></main>
   </section>
   <section class="panel" id="ai-qc" role="tabpanel" aria-labelledby="tab-ai-qc" hidden>
-    <div class="soon"><h2>AI QC</h2><p>Details coming soon.</p></div>
+    <p class="lead">AI-assisted quality check of your book, reviewed with subject expertise, before it goes to print.</p>
+    <article class="item qc">
+      <div>
+        <p class="eyebrow">AI QC · Books</p>
+        <h2>Subject-expert proofreading for textbooks and workbooks</h2>
+        <p class="line">For K-12 books in every subject.</p>
+        <div class="price">₹30<small>per page</small></div>
+        <div class="tags"><span>Proofreading</span><span>Error check</span><span>Suggestions</span><span>Answer check</span></div>
+      </div>
+      <div class="card">
+        <div class="bar"><i></i><i></i><i></i><span><b>What we provide</b> · per page</span></div>
+        <ul class="checks">
+          <li><div><b>Proofreading with subject expertise</b><span>Read by someone who knows the subject, not just the language.</span></div></li>
+          <li><div><b>Checks every type of error</b><span>Spelling, grammar, facts, concepts, formatting, numbering and consistency.</span></div></li>
+          <li><div><b>Suggestions to improve your book</b><span>Clearer wording, better examples and fixes for confusing explanations.</span></div></li>
+          <li><div><b>Solves every question</b><span>Each question is worked out; if the marked answer is wrong, we give the correct one.</span></div></li>
+        </ul>
+      </div>
+    </article>
   </section>
   <div class="end"></div>
 </div>
